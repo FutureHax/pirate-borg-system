@@ -3,7 +3,33 @@
   "name": "Clever Monkey",
   "type": "feature",
   "img": "systems/pirateborg/tokens/clever-monkey.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "bV1jLKHkVReSoYEY",
+      "name": "Clever Monkey",
+      "icon": "systems/pirateborg/tokens/clever-monkey.png",
+      "changes": [
+        {
+          "key": "system.abilities.strength.value",
+          "mode": 2,
+          "value": -1
+        },
+        {
+          "key": "system.abilities.agility.value",
+          "mode": 2,
+          "value": 2
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!yW11H9GNe9cMbgub.bV1jLKHkVReSoYEY"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

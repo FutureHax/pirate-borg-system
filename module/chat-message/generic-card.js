@@ -1,4 +1,5 @@
 import { diceSound, showDiceWithSound } from "../api/dice.js";
+import { createChatMessageWithVisibility } from "./chat-message-visibility.js";
 
 const GENERIC_CARD_TEMPLATE = "systems/pirateborg/templates/chat/generic-card.html";
 
@@ -27,12 +28,7 @@ export const showGenericCard = async ({ actor, target, title, description, outco
     buttons,
     items,
   };
-  let content;
-  if (game.release.generation >= 13) {
-    content = await foundry.applications.handlebars.renderTemplate(GENERIC_CARD_TEMPLATE, data);
-  } else {
-    content = await renderTemplate(GENERIC_CARD_TEMPLATE, data);
-  }
+  const content = await foundry.applications.handlebars.renderTemplate(GENERIC_CARD_TEMPLATE, data);
 
   const messageData = {
     content: content,
@@ -44,6 +40,5 @@ export const showGenericCard = async ({ actor, target, title, description, outco
       },
     },
   };
-  ChatMessage.applyRollMode(messageData, game.settings.get("core", "rollMode"));
-  return ChatMessage.create(messageData);
+  return createChatMessageWithVisibility(messageData);
 };

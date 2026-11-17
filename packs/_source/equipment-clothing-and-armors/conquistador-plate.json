@@ -3,7 +3,33 @@
   "name": "Conquistador plate",
   "type": "armor",
   "img": "systems/pirateborg/icons/equipment/armors/conquistador-armor.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kyc33G6DMqJIw8Ew",
+      "name": "Conquistador Plate",
+      "icon": "systems/pirateborg/icons/equipment/armors/conquistador-armor.png",
+      "changes": [
+        {
+          "key": "system.abilities.agility.value",
+          "mode": 2,
+          "value": -4
+        },
+        {
+          "key": "system.attributes.combat.defenseModifier",
+          "mode": 2,
+          "value": 4
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!mqjlRCrxNRLAhQ4c.kyc33G6DMqJIw8Ew"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

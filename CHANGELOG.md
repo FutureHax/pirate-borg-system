@@ -1,3 +1,85 @@
+# [1.5.0](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/compare/v1.4.0...v1.5.0) (2026-05-23)
+
+### Bug Fixes
+
+- **chat:** translate legacy rollMode values ([b67219c](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/commit/b67219cfeb3cebef652fc05f4da1c02997f9f2cf))
+
+### Features
+
+- **vehicle-sheet:** add tab navigation for combat and effects ([6828e33](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/commit/6828e33d0e0fe5c42524a5954fe0d28f28f14e56))
+- **vehicle-sheet:** implement vehicle sheet styling and layout ([8fa7e4b](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/commit/8fa7e4bec37d98a6c4faa06628480914be189989))
+
+# The changelog has moved.
+
+All release notes after v1.2.3 can now be found on the [Releases](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/releases) page.
+
+# v1.2.3
+
+- Rebuilt system database to include the Ash and Refined Ash items from v1.2.2.
+- Enhanced the build workflows to automatically update the system database so we don't miss any future changes.
+  - Also updated several other minor aspects of the system build process.
+
+# v1.2.2
+
+- Significantly enhanced the "Status Effects" available on each token's HUD.
+  - Status Effects now list their name instead of just an icon. This can be disabled via the "Detailed Token HUD status effects" setting within Pirate Borg.
+  - Icons have been updated to better suit the Pirate Borg theme. Icons are from game-icons.net
+- Added Ash and Refined Ash as equipable Items, and added a Macro to consume the Ash.
+  - "Ash" consumption and automatic rolling of the experience generation _requires_ the "Pirate Borg Premium" module.
+  - "Refined Ash" requires the upcoming "Trapped in the Tropics" module and will currently do nothing.
+- Character generation now ignores empty class "Flavor Text" fields.
+  - This prevents unnecessary blank lines appearing in the generated character description.
+- Switched the order of the "Gain Experience" and "Cancel" buttons on the "Get Better" dialog to match Foundry VTT conventions.
+- Changed the default link color to blue to make them easier to read within journals etc.
+
+# v1.2.1
+
+- Minor visual improvements to The Tavern to help support longer lists of classes when multiple modules provide classes.
+- Added _hooks_ for:
+  - Actor (re)generation via The Tavern.
+    - Modules can listen to the `pirateborg.preCharacterGeneration` and `pirateborg.characterGeneration` hooks, receiving the actor which is being created or has just been created respectively, along with `CharacterGenerationHookOptions`.
+      - `CharacterGenerationHookOptions` includes:
+        - `html`: The HTML content of The Tavern dialog.
+        - `formData`: The form data submitted by the user to generate the character.
+        - `selectedClasses`: An array of the selected class compendium references.
+        - `method`: Indicates whether the character is being created as a "new" character (`create`) or as a "replacement" character (`regenerate`).
+    - Modules can also listen to the `renderCharacterGeneratorDialog` hook to modify the character generator dialog prior to display, receiving the standard "render" hook parameters.
+  - The "Get Better"/"Gain Experience" action to allow for module customization.
+    - Modules can listen to the `pirateborg.preCharacterGetBetter` hook, receiving the actor which is "getting better". Returning `false` from the hook will prevent the default behavior from occurring.
+- Added the ability to customize the "Gain Experience" flow via `GetBetterOptions`.
+  - The `game.pirateborg.api.actions.characterGetBetterAction()` method now accepts an optional `options` parameter which can be used to customize the behavior of the action. These options allow for custom class progressions, such as those found in "Down Among The Dead".
+  - `silent`: If `true`, the action will not display any chat messages. Default is `false`.
+  - `skipAbilities`: If `true`, the action will not roll ability score changes. Default is `false`.
+  - `skipHP`: If `true`, the action will not roll new hit points. Default is `false`.
+  - `skipItems`: If `true`, the action will not roll for new items, skipping the classes "getting better rolls". Default is `false`.
+  - `skipLoot`: If `true`, the action will not roll for new loot. Default is `false`.
+  - `skipMacro`: If `true`, the action will not invoke the classes "getting better" macro. Default is `false`.
+- Active Effects that are transferred from Items to Actors will no longer show an additional duplicate effect.
+  - This was a visual bug only, the effects themselves were being applied correctly.
+- The Pirate Borg logo once again shows when the game is paused in Foundry VTT v13.
+- The Brute class no longer incorrectly states that they are unable to use Relics - they can!
+  - Thank you jaguar on Discord for the report.
+- The Buccaneer class now allows you to select the "Fix Bayonets!" feature a maximum of two times.
+  - It was previously incorrectly set to once.
+- Fixed the "Survivalist" feature of the Buccaneer class always adding the maximum HP value. The item now tells you to roll the value manually.
+- Split the "Ostentatious Fencer" feature of the Swashbuckler class into two separate Active Effects.
+  - One-on-One Damage Bonus is disabled by default and can be toggled on when in a duel.
+- Added missing Polish translations.
+  - Thank you rklos for the contribution [#76](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/pull/76).
+- Removed the "Drink Grog" button from the character sheet.
+  - Grog drinking functionality has not been completed yet and this button had accidentally been included as part of the effects system update in v1.2.0.
+  - Thank you r2DoesInc for the contribution [#77](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/pull/77).
+- Added the following fonts:
+  - Alegreya
+  - IM Fell English
+  - Leander
+
+# v1.2.0
+
+- Greatly expanded the effects system capabilities, as well as making it easier to select the desired effect.
+  - Thank you r2DoesInc for the contribution [#64](https://github.com/Limithron-Foundry-VTT/pirate-borg-system/pull/64).
+- Added correct localisation for Item Deletion and Ship Actions.
+
 # v1.1.7
 
 - Fixed some typos that would be visible when firing ship broadsides.
@@ -7,9 +89,9 @@
 - Rolling a new character via the tavern now correctly updates the token name and image.
   - Apparently no one noticed that "Pascual" hung around for just a little too long...
 - Heading fonts should no longer be half cut off on Linux.
-    - A long-standing issue - a massive thanks to Stew-rt for the diagnosis assistance.
+  - A long-standing issue - a massive thanks to Stew-rt for the diagnosis assistance.
 - Improved support for Foundry VTT running on non-standard paths.
-    - Switched to relative image URLs to support games running within subfolder paths.
+  - Switched to relative image URLs to support games running within subfolder paths.
 
 # v1.1.6
 

@@ -87,9 +87,10 @@
           "value": 1
         },
         "luck": {
-          "min": 0,
-          "max": 0,
-          "value": 0
+          "value": 1,
+          "modifier": 0,
+          "die": "",
+          "dieSizeModifier": 0
         },
         "rituals": {
           "min": 0,
@@ -103,11 +104,31 @@
         },
         "carryingModifier": {
           "value": 8
+        },
+        "speed": {
+          "min": 0,
+          "max": 6,
+          "value": 6
+        },
+        "combat": {
+          "attackModifier": 0,
+          "defenseModifier": 0,
+          "initiativeModifier": 0,
+          "damageModifier": 0,
+          "armorTierModifier": 0,
+          "speedModifier": 0,
+          "luckDieModifier": 0,
+          "drModifier": 0
+        },
+        "grog": {
+          "drinks": 0,
+          "hoursRemaining": 0
         }
       }
     },
     "container": {
       "description": "",
+      "silver": 0,
       "capacity": {
         "max": 0,
         "value": 0
@@ -146,7 +167,7 @@
     }
   },
   "Item": {
-    "types": ["weapon", "misc", "ammo", "container", "armor", "hat", "invokable", "background", "feature", "class", "cargo", "shanty"],
+    "types": ["weapon", "misc", "ammo", "container", "armor", "hat", "invokable", "background", "feature", "class", "cargo", "shanty", "grog"],
     "templates": {
       "equipment": {
         "description": "",
@@ -176,7 +197,8 @@
       "loadingCount": 0
     },
     "misc": {
-      "templates": ["equipment"]
+      "templates": ["equipment"],
+      "consumable": false
     },
     "ammo": {
       "templates": ["equipment"],
@@ -249,6 +271,8 @@
 
       "startingItems": null,
       "startingRolls": null,
+      "rollBaseTables": true,
+      "startingBaseTables": null,
       "startingMacro": null,
       "gettingBetterRolls": null,
       "gettingBetterMacro": null,
@@ -269,6 +293,9 @@
     "cargo": {
       "description": "",
       "value": 0
+    },
+    "grog": {
+      "templates": ["equipment"]
     }
   }
 }

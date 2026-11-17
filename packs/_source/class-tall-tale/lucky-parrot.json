@@ -3,7 +3,33 @@
   "name": "Lucky Parrot",
   "type": "feature",
   "img": "systems/pirateborg/tokens/lucky-parrot.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "85ZG7ZVjAYzt1kf7",
+      "name": "Lucky Parrot",
+      "icon": "systems/pirateborg/tokens/lucky-parrot.png",
+      "changes": [
+        {
+          "key": "system.abilities.agility.value",
+          "mode": 2,
+          "value": 1
+        },
+        {
+          "key": "system.abilities.presence.value",
+          "mode": 2,
+          "value": 2
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!sdTjTdmBYkJ4Ak97.85ZG7ZVjAYzt1kf7"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

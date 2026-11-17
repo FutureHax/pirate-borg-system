@@ -3,7 +3,28 @@
   "name": "Electric Eel",
   "type": "feature",
   "img": "systems/pirateborg/tokens/electric-eel.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "0zNN3T8yVbNYuHnq",
+      "name": "Electric Eel",
+      "icon": "systems/pirateborg/tokens/electric-eel.png",
+      "changes": [
+        {
+          "key": "system.abilities.agility.value",
+          "mode": 2,
+          "value": 1
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!GGf7XeEppvQ7j6BX.0zNN3T8yVbNYuHnq"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

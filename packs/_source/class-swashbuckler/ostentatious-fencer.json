@@ -3,7 +3,53 @@
   "name": "Ostentatious Fencer",
   "type": "feature",
   "img": "systems/pirateborg/icons/misc/class-feature.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "2St1ww9WeOgQHDN7",
+      "name": "Ostentatious Fencer",
+      "icon": "systems/pirateborg/icons/misc/class-feature.png",
+      "changes": [
+        {
+          "key": "system.attributes.combat.attackModifier",
+          "mode": 2,
+          "value": 2
+        },
+        {
+          "key": "system.attributes.combat.defenseModifier",
+          "mode": 2,
+          "value": 2
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!lco7XqcFzkaMkw0W.2St1ww9WeOgQHDN7"
+    },
+    {
+      "_id": "wqxStiHwaHmzKcj5",
+      "name": "One-on-One Damage Bonus",
+      "icon": "systems/pirateborg/icons/misc/class-feature.png",
+      "changes": [
+        {
+          "key": "system.attributes.combat.damageModifier",
+          "mode": 2,
+          "value": 1
+        }
+      ],
+      "disabled": true,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!lco7XqcFzkaMkw0W.wqxStiHwaHmzKcj5"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

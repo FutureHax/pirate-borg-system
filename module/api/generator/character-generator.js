@@ -11,6 +11,7 @@ import {
 } from "../compendium.js";
 import { PB } from "../../config.js";
 import { evaluateFormula } from "../utils.js";
+import { normalizeItemEffectDurations } from "../effect-duration.js";
 
 /**
  * @param {PBItem} cls
@@ -61,8 +62,8 @@ export const updateActorWithCharacter = async (actor, characterData) => {
       name: data.name,
       texture: {
         src: data.img,
-      }
-    }
+      },
+    },
   };
 
   await actor.update(dataAndProto);
@@ -85,12 +86,14 @@ export const updateActorWithCharacter = async (actor, characterData) => {
  * @returns {Promise.<PBActor>}
  */
 export const invokeStartingMacro = async (actor) => {
-  const cls = actor.characterClass;
-  await executeCompendiumMacro(cls.getData().startingMacro, {
-    actor,
-    item: cls,
-  });
-  const baseClass = actor.characterBaseClass;
+  const cls = actor?.characterClass;
+  if (cls) {
+    await executeCompendiumMacro(cls.getData().startingMacro, {
+      actor,
+      item: cls,
+    });
+  }
+  const baseClass = actor?.characterBaseClass;
   if (baseClass) {
     await executeCompendiumMacro(baseClass.getData().startingMacro, {
       actor,
@@ -186,11 +189,17 @@ export const rollWeapon = async (formula) => {
 };
 
 /**
+ * @param {PBItem} [cls]
  * @returns {Promise.<Array.<PBItem>>}
  */
-export const rollBaseTables = async () => {
+export const rollBaseTables = async (cls) => {
+  if (cls && cls.rollBaseTables === false) {
+    return [];
+  }
+  const override = typeof cls?.startingBaseTables === "string" ? cls.startingBaseTables.split("\n").filter((item) => item) : [];
+  const tables = override.length ? override : PB.characterGenerator.baseTables;
   let items = [];
-  for (const compendiumTable of PB.characterGenerator.baseTables) {
+  for (const compendiumTable of tables) {
     const [compendium, table, quantity = 1] = compendiumInfoFromString(compendiumTable);
     items = items.concat(await drawTableItems(compendium, table, quantity));
   }
@@ -281,7 +290,7 @@ const updateOrCreateActorItems = async (actor, items) => {
   } else {
     await actor.createEmbeddedDocuments(
       "Item",
-      items.map((item) => item.toObject(false))
+      items.map((item) => item.toObject(false)),
     );
   }
 };
@@ -300,7 +309,6 @@ const drawGettingBetterRollTable = async (actor, compendiumTable) => {
     const rollTable = compendiumRollTable.clone({ replacement: false });
 
     // draw until we found a valid item
-    // eslint-disable-next-line no-constant-condition
     while (true) {
       const draw = await rollTable.draw({ displayChat: false });
       items = await findTableItems(draw.results);
@@ -338,18 +346,21 @@ const drawGettingBetterRollTable = async (actor, compendiumTable) => {
  */
 export const generateDescription = (cls, items) => {
   const thingOfImportance = items.find((item) => item.featureType === "Thing of Importance");
-  const description = items
+  const parts = items
     .filter((item) => item.type === CONFIG.PB.itemTypes.feature || item.type === CONFIG.PB.itemTypes.background)
     .filter((item) => item.featureType !== "Thing of Importance")
-    .map((item) => item.name)
-    .concat([
+    .map((item) => item.name);
+  if (thingOfImportance) {
+    parts.push(
       game.i18n.format("PB.YouOwn", {
         item: thingOfImportance.name,
       }),
-    ])
-    .join("...");
+    );
+  }
+  const description = parts.join("...");
 
-  return `<p>${cls.flavorText}</p><p>${description}</p>`;
+  const flavorText = cls.flavorText ? `<p>${cls.flavorText}</p>` : "";
+  return description ? `${flavorText}<p>${description}</p>` : flavorText;
 };
 
 /**
@@ -365,13 +376,13 @@ export const rollCharacterForClass = async (cls) => {
   const abilities = await rollAbilities(cls);
   const luck = await rollLuck(cls.luckDie);
   const hitPoints = await rollHitPoints(cls.startingHitPoints, abilities.toughness);
-  const baseTables = await rollBaseTables();
+  const baseTables = await rollBaseTables(cls);
 
   const background = baseTables.find((item) => item.type === CONFIG.PB.itemTypes.background);
   const features = baseTables.filter((item) => item.type === CONFIG.PB.itemTypes.feature);
   const hasRelic = baseTables.some((item) => item.invokableType === "Ancient Relic");
 
-  const silver = await rollSilver(background);
+  const silver = background ? await rollSilver(background) : 0;
 
   const armor = cls.startingArmorTableFormula ? await rollArmor(!hasRelic ? cls.startingArmorTableFormula : "1d6") : [];
   const hat = cls.startingHatTableFormula ? await rollHat(cls.startingHatTableFormula) : [];
@@ -381,15 +392,15 @@ export const rollCharacterForClass = async (cls) => {
   const startingItems = await findItemsFromCompendiumString(cls.startingItems);
 
   // Both of the rolls should loop until nothing is returning to have a kind of recursive configuration
-  const startingBonusItems = await findStartingBonusItems([...(features || []), ...(startingItems || []), ...(startingRollItems || []), background]);
+  const startingBonusItems = await findStartingBonusItems(
+    [...(features || []), ...(startingItems || []), ...(startingRollItems || []), ...(background ? [background] : [])].filter(Boolean),
+  );
 
-  const startingBonusRollItems = await findStartingBonusRollsItems([
-    ...(features || []),
-    ...(startingItems || []),
-    ...(startingRollItems || []),
-    ...(startingBonusItems || []),
-    background,
-  ]);
+  const startingBonusRollItems = await findStartingBonusRollsItems(
+    [...(features || []), ...(startingItems || []), ...(startingRollItems || []), ...(startingBonusItems || []), ...(background ? [background] : [])].filter(
+      Boolean,
+    ),
+  );
 
   const description = generateDescription(cls, baseTables);
 
@@ -457,7 +468,16 @@ const characterToActorData = (characterData) => ({
       },
       carryingModifier: {
         value: characterData.carryingModifier ?? 8,
-      }
+      },
+      combat: {
+        attackModifier: 0,
+        defenseModifier: 0,
+        initiativeModifier: 0,
+        damageModifier: 0,
+        armorTierModifier: 0,
+        speedModifier: 0,
+        luckDieModifier: 0,
+      },
     },
     silver: characterData.silver,
     baseClass: characterData.baseClass || "",
@@ -467,7 +487,9 @@ const characterToActorData = (characterData) => ({
     if ([CONFIG.PB.itemTypes.weapon, CONFIG.PB.itemTypes.armor, CONFIG.PB.itemTypes.hat].includes(i.type)) {
       i.getData().equipped = true;
     }
-    return { ...i.toObject(false), _id: null };
+    const itemData = { ...i.toObject(false), _id: null };
+    normalizeItemEffectDurations(itemData);
+    return itemData;
   }),
   token: {
     img: characterData.actorImg,

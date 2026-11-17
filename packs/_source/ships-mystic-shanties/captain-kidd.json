@@ -3,7 +3,28 @@
   "name": "Captain Kidd",
   "type": "shanty",
   "img": "systems/pirateborg/icons/misc/shanty.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "jyyhabwBdslWGsxd",
+      "name": "Captain Kidd",
+      "icon": "systems/pirateborg/icons/misc/shanty.png",
+      "changes": [
+        {
+          "key": "system.abilities.skill.value",
+          "mode": 2,
+          "value": 2
+        }
+      ],
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!5sGIaD4NrgbDmBhF.jyyhabwBdslWGsxd"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

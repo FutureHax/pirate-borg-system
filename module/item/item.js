@@ -1,3 +1,5 @@
+import { normalizeItemEffectDurations } from "../api/effect-duration.js";
+
 /**
  * @extends {Item}
  */
@@ -8,6 +10,50 @@ export class PBItem extends Item {
       overwrite: false,
     });
     return super.create(data, options);
+  }
+
+  /** @override */
+  static async createDocuments(data, context = {}) {
+    for (const d of data) normalizeItemEffectDurations(d);
+
+    const parent = context.parent;
+    if (!parent || parent.documentName !== "Actor") {
+      return super.createDocuments(data, context);
+    }
+
+    const grogType = CONFIG.PB.itemTypes.grog;
+    const existingGrog = parent.items.find((item) => item.type === grogType);
+    const toCreate = [];
+    let stackedQty = 0;
+
+    for (const d of data) {
+      if (d.type !== grogType) {
+        toCreate.push(d);
+        continue;
+      }
+      const qty = Number(d.system?.quantity);
+      stackedQty += Number.isFinite(qty) ? qty : 1;
+    }
+
+    if (stackedQty > 0) {
+      if (existingGrog) {
+        await existingGrog.update({
+          "system.quantity": (Number(existingGrog.system.quantity) || 0) + stackedQty,
+        });
+      } else {
+        const firstGrog = data.find((d) => d.type === grogType);
+        const stacked = foundry.utils.deepClone(firstGrog);
+        stacked.system = stacked.system || {};
+        stacked.system.quantity = stackedQty;
+        toCreate.push(stacked);
+      }
+    }
+
+    const created = await super.createDocuments(toCreate, context);
+    if (existingGrog && stackedQty > 0) {
+      return created.concat([existingGrog]);
+    }
+    return created;
   }
 
   /** @override */
@@ -164,42 +210,42 @@ export class PBItem extends Item {
 
   /**
    * Gets the action macro identifier that will be executed when this item is used.
-   * 
+   *
    * The actionMacro system supports multiple reference formats for flexibility:
-   * 
+   *
    * **UUID References (Recommended):**
    * - `Macro.<id>` - References a world macro by its document ID
-   * - `RollTable.<id>` - References a world roll table by its document ID  
+   * - `RollTable.<id>` - References a world roll table by its document ID
    * - `Compendium.<pack>.<id>` - References a macro/table from a compendium pack
-   * 
+   *
    * **Compendium + Name Format:**
    * - `compendium;name` - References an item in a compendium by pack name and item name
-   * 
+   *
    * **Simple Name References:**
    * - Just the name of a world macro or roll table (fallback method)
-   * 
+   *
    * **Examples:**
    * ```
    * // UUID references (most reliable)
    * "Macro.abc123def456"
-   * "RollTable.xyz789uvw012" 
+   * "RollTable.xyz789uvw012"
    * "Compendium.my-pack.my-macro-id"
-   * 
+   *
    * // Legacy Style Compendium with name
    * "my-compendium-pack;Healing Potion Effect"
-   * 
+   *
    * // Simple name (searches world first)
    * "Roll Initiative"
    * "Random Encounter"
    * ```
-   * 
+   *
    * When the item is used via characterUseItemAction, the system will:
    * 1. Try to resolve as UUID first
    * 2. Try compendium;name format if semicolon present
    * 3. Fall back to searching world macros/tables by name
    * 4. Execute the found macro (with actor, item, outcome, chatMessage context)
    *    or draw from the roll table
-   * 
+   *
    * @returns {String} The macro/table reference string, or empty if no action defined
    */
   get actionMacro() {
@@ -441,6 +487,20 @@ export class PBItem extends Item {
    */
   get startingRolls() {
     return this.getData().startingRolls;
+  }
+
+  /**
+   * @returns {Boolean}
+   */
+  get rollBaseTables() {
+    return this.getData().rollBaseTables !== false;
+  }
+
+  /**
+   * @returns {String}
+   */
+  get startingBaseTables() {
+    return this.getData().startingBaseTables;
   }
 
   /**
@@ -698,6 +758,10 @@ export class PBItem extends Item {
    */
   get isMisc() {
     return this.type === CONFIG.PB.itemTypes.misc;
+  }
+
+  get isConsumable() {
+    return this.isMisc && !!this.getData().consumable;
   }
 
   /**

@@ -1,8 +1,15 @@
-2025/09/08-14:16:55.679278 16ef43000 Recovering log #120
-2025/09/08-14:16:55.679786 16ef43000 Delete type=3 #118
-2025/09/08-14:16:55.679839 16ef43000 Delete type=0 #120
-2025/09/08-14:28:52.006406 82091b000 Level-0 table #125: started
-2025/09/08-14:28:52.006495 82091b000 Level-0 table #125: 0 bytes OK
-2025/09/08-14:28:52.007202 82091b000 Delete type=0 #123
-2025/09/08-14:28:52.008810 82091b000 Manual compaction at level-0 from '!items!2xTTI8iIIkKosUEq' @ 72057594037927935 : 1 .. '!items!yYBHEzvh1fQwV9LV' @ 0 : 0; will stop at (end)
-2025/09/08-14:28:52.008844 82091b000 Manual compaction at level-1 from '!items!2xTTI8iIIkKosUEq' @ 72057594037927935 : 1 .. '!items!yYBHEzvh1fQwV9LV' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:03.753882 7d3784bff6c0 Recovering log #248
+2026/11/03-22:57:03.755002 7d3784bff6c0 Delete type=0 #248
+2026/11/03-22:57:03.755021 7d3784bff6c0 Delete type=3 #246
+2026/11/03-22:57:03.759513 7d3736ffd6c0 Level-0 table #254: started
+2026/11/03-22:57:03.760101 7d3736ffd6c0 Level-0 table #254: 6561 bytes OK
+2026/11/03-22:57:03.760474 7d3736ffd6c0 Delete type=0 #252
+2026/11/03-22:57:03.760539 7d3736ffd6c0 Manual compaction at level-0 from '!items!2xTTI8iIIkKosUEq' @ 72057594037927935 : 1 .. '!items!yYBHEzvh1fQwV9LV' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:03.760565 7d3736ffd6c0 Manual compaction at level-1 from '!items!2xTTI8iIIkKosUEq' @ 72057594037927935 : 1 .. '!items!yYBHEzvh1fQwV9LV' @ 0 : 0; will stop at '!items!yYBHEzvh1fQwV9LV' @ 990 : 1
+2026/11/03-22:57:03.760568 7d3736ffd6c0 Compacting 1@1 + 1@2 files
+2026/11/03-22:57:03.761044 7d3736ffd6c0 Generated table #255@1: 29 keys, 6561 bytes
+2026/11/03-22:57:03.761051 7d3736ffd6c0 Compacted 1@1 + 1@2 files => 6561 bytes
+2026/11/03-22:57:03.761287 7d3736ffd6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/03-22:57:03.761323 7d3736ffd6c0 Delete type=2 #250
+2026/11/03-22:57:03.761457 7d3736ffd6c0 Delete type=2 #254
+2026/11/03-22:57:03.761572 7d3736ffd6c0 Manual compaction at level-1 from '!items!yYBHEzvh1fQwV9LV' @ 990 : 1 .. '!items!yYBHEzvh1fQwV9LV' @ 0 : 0; will stop at (end)

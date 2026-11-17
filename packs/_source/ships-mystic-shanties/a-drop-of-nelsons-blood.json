@@ -3,7 +3,28 @@
   "name": "A Drop of Nelson's Blood",
   "type": "shanty",
   "img": "systems/pirateborg/icons/misc/shanty.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "d4lPaQiA97U1JUzI",
+      "name": "A Drop of Nelson's Blood",
+      "icon": "systems/pirateborg/icons/misc/shanty.png",
+      "changes": [
+        {
+          "key": "system.attributes.speed.max",
+          "mode": 2,
+          "value": 1
+        }
+      ],
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!EqhO6liqxQIjj4fx.d4lPaQiA97U1JUzI"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

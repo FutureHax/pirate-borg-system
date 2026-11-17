@@ -1,5 +1,9 @@
 import { compendiumInfoFromString, findCompendiumItem } from "../../compendium.js";
 import { executeMacro } from "../../macros.js";
+import { isJokerTableItem, isLuckyDevilItem } from "../../luck/luck-consume-features.js";
+import { characterShowDevilLuckAction } from "./character-show-devil-luck-action.js";
+import { characterShowJokerTableAction } from "./character-show-joker-table-action.js";
+import { characterUseConsumableAction } from "./character-use-consumable-action.js";
 
 /**
  * @param {PBActor} actor
@@ -9,6 +13,17 @@ import { executeMacro } from "../../macros.js";
  * @returns {Promise.<Object>}
  */
 export const characterUseItemAction = async (actor, item, outcome = null, chatMessage = null) => {
+  if (isLuckyDevilItem(item)) {
+    return characterShowDevilLuckAction(actor);
+  }
+  if (isJokerTableItem(item)) {
+    return characterShowJokerTableAction(actor);
+  }
+
+  if (item.isConsumable) {
+    await characterUseConsumableAction(actor, item);
+  }
+
   if (!item.actionMacro) {
     return;
   }
@@ -22,7 +37,7 @@ export const characterUseItemAction = async (actor, item, outcome = null, chatMe
   if (actionValue.startsWith("Macro.") || actionValue.startsWith("RollTable.") || actionValue.startsWith("Compendium.")) {
     try {
       target = await fromUuid(actionValue);
-    } catch (e) {
+    } catch {
       // ignore and fall through to other strategies
     }
   }
@@ -44,7 +59,7 @@ export const characterUseItemAction = async (actor, item, outcome = null, chatMe
   if (!target) {
     ui.notifications?.warn?.(
       `Action target "${actionValue}" not found for item "${item?.name}". ` +
-      `Check that the macro, roll table, or compendium reference is correct and available.`
+        `Check that the macro, roll table, or compendium reference is correct and available.`,
     );
     return;
   }

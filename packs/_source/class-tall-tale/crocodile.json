@@ -3,7 +3,33 @@
   "name": "Crocodile",
   "type": "feature",
   "img": "systems/pirateborg/tokens/crocodile.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "qkoOEl3cbQbgMa3g",
+      "name": "Crocodile",
+      "icon": "systems/pirateborg/tokens/crocodile.png",
+      "changes": [
+        {
+          "key": "system.abilities.strength.value",
+          "mode": 2,
+          "value": 3
+        },
+        {
+          "key": "system.abilities.toughness.value",
+          "mode": 2,
+          "value": 1
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!a1dn6FUP6fy7N9r0.qkoOEl3cbQbgMa3g"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

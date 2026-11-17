@@ -1,8 +1,15 @@
-2025/09/08-14:16:55.769250 16f74f000 Recovering log #120
-2025/09/08-14:16:55.769755 16f74f000 Delete type=3 #118
-2025/09/08-14:16:55.769837 16f74f000 Delete type=0 #120
-2025/09/08-14:28:52.028234 82091b000 Level-0 table #125: started
-2025/09/08-14:28:52.028331 82091b000 Level-0 table #125: 0 bytes OK
-2025/09/08-14:28:52.028500 82091b000 Delete type=0 #123
-2025/09/08-14:28:52.029340 82091b000 Manual compaction at level-0 from '!tables!86JvffxV6VQOdWWZ' @ 72057594037927935 : 1 .. '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 0 : 0; will stop at (end)
-2025/09/08-14:28:52.029365 82091b000 Manual compaction at level-1 from '!tables!86JvffxV6VQOdWWZ' @ 72057594037927935 : 1 .. '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:04.024179 7d37377fe6c0 Recovering log #248
+2026/11/03-22:57:04.025623 7d37377fe6c0 Delete type=0 #248
+2026/11/03-22:57:04.025650 7d37377fe6c0 Delete type=3 #246
+2026/11/03-22:57:04.028525 7d3736ffd6c0 Level-0 table #254: started
+2026/11/03-22:57:04.029147 7d3736ffd6c0 Level-0 table #254: 2821 bytes OK
+2026/11/03-22:57:04.029473 7d3736ffd6c0 Delete type=0 #252
+2026/11/03-22:57:04.029538 7d3736ffd6c0 Manual compaction at level-0 from '!tables!86JvffxV6VQOdWWZ' @ 72057594037927935 : 1 .. '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:04.029570 7d3736ffd6c0 Manual compaction at level-1 from '!tables!86JvffxV6VQOdWWZ' @ 72057594037927935 : 1 .. '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 0 : 0; will stop at '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 690 : 1
+2026/11/03-22:57:04.029573 7d3736ffd6c0 Compacting 1@1 + 1@2 files
+2026/11/03-22:57:04.030077 7d3736ffd6c0 Generated table #255@1: 20 keys, 2821 bytes
+2026/11/03-22:57:04.030083 7d3736ffd6c0 Compacted 1@1 + 1@2 files => 2821 bytes
+2026/11/03-22:57:04.030355 7d3736ffd6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/03-22:57:04.030390 7d3736ffd6c0 Delete type=2 #250
+2026/11/03-22:57:04.030520 7d3736ffd6c0 Delete type=2 #254
+2026/11/03-22:57:04.030639 7d3736ffd6c0 Manual compaction at level-1 from '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 690 : 1 .. '!tables.results!JVQRKOI3JkO4pa5s.zsXxZ36hs2L4ymod' @ 0 : 0; will stop at (end)

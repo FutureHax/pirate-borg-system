@@ -1,8 +1,15 @@
-2025/11/21-22:06:28.713800 1710c7000 Recovering log #146
-2025/11/21-22:06:28.714273 1710c7000 Delete type=3 #144
-2025/11/21-22:06:28.714318 1710c7000 Delete type=0 #146
-2025/11/21-22:06:42.215808 172283000 Level-0 table #152: started
-2025/11/21-22:06:42.215848 172283000 Level-0 table #152: 0 bytes OK
-2025/11/21-22:06:42.216078 172283000 Delete type=0 #150
-2025/11/21-22:06:42.216510 172283000 Manual compaction at level-0 from '!items!0YT9OwwBIzFUOv1D' @ 72057594037927935 : 1 .. '!items!zWSeDetkyDGR3eM8' @ 0 : 0; will stop at (end)
-2025/11/21-22:06:42.216551 172283000 Manual compaction at level-1 from '!items!0YT9OwwBIzFUOv1D' @ 72057594037927935 : 1 .. '!items!zWSeDetkyDGR3eM8' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:03.831601 7d3737fff6c0 Recovering log #275
+2026/11/03-22:57:03.832744 7d3737fff6c0 Delete type=0 #275
+2026/11/03-22:57:03.832763 7d3737fff6c0 Delete type=3 #273
+2026/11/03-22:57:03.835888 7d3736ffd6c0 Level-0 table #281: started
+2026/11/03-22:57:03.836481 7d3736ffd6c0 Level-0 table #281: 7176 bytes OK
+2026/11/03-22:57:03.836902 7d3736ffd6c0 Delete type=0 #279
+2026/11/03-22:57:03.836979 7d3736ffd6c0 Manual compaction at level-0 from '!items!0YT9OwwBIzFUOv1D' @ 72057594037927935 : 1 .. '!items.effects!n2hI94U5o3CY0wI9.zZgofotgxBj6CINo' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:03.837011 7d3736ffd6c0 Manual compaction at level-1 from '!items!0YT9OwwBIzFUOv1D' @ 72057594037927935 : 1 .. '!items.effects!n2hI94U5o3CY0wI9.zZgofotgxBj6CINo' @ 0 : 0; will stop at '!items.effects!n2hI94U5o3CY0wI9.zZgofotgxBj6CINo' @ 943 : 1
+2026/11/03-22:57:03.837015 7d3736ffd6c0 Compacting 1@1 + 1@2 files
+2026/11/03-22:57:03.837617 7d3736ffd6c0 Generated table #282@1: 28 keys, 7176 bytes
+2026/11/03-22:57:03.837625 7d3736ffd6c0 Compacted 1@1 + 1@2 files => 7176 bytes
+2026/11/03-22:57:03.837862 7d3736ffd6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/03-22:57:03.837897 7d3736ffd6c0 Delete type=2 #281
+2026/11/03-22:57:03.837994 7d3736ffd6c0 Delete type=2 #277
+2026/11/03-22:57:03.838098 7d3736ffd6c0 Manual compaction at level-1 from '!items.effects!n2hI94U5o3CY0wI9.zZgofotgxBj6CINo' @ 943 : 1 .. '!items.effects!n2hI94U5o3CY0wI9.zZgofotgxBj6CINo' @ 0 : 0; will stop at (end)

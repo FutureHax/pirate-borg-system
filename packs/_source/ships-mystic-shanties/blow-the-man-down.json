@@ -3,7 +3,28 @@
   "name": "Blow the Man Down",
   "type": "shanty",
   "img": "systems/pirateborg/icons/misc/shanty.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "EY92iQI5jEXowCAY",
+      "name": "Blow the Man Down",
+      "icon": "systems/pirateborg/icons/misc/shanty.png",
+      "changes": [
+        {
+          "key": "system.abilities.agility.value",
+          "mode": 2,
+          "value": 2
+        }
+      ],
+      "disabled": false,
+      "transfer": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!6GtPUU2uRHWitZNf.EY92iQI5jEXowCAY"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

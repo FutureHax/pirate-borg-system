@@ -48,11 +48,12 @@ export const createTestRelicOutcome = async ({ actor }) =>
       formula: "d20+@abilities.spirit.value",
       formulaLabel: `1d20 + ${game.i18n.localize("PB.AbilitySpirit")}`,
       data: actor.getRollData(),
+      ...actor.getModifiedDR(12),
     }),
     withAsyncProps({
       title: (outcome) => game.i18n.localize(getTitle(outcome)),
       description: (outcome) => game.i18n.localize(getDescription(outcome)),
     }),
     withTarget({ actor }),
-    withAutomations(ANIMATION_TYPE.SIMPLE, ADVANCED_ANIMATION_TYPE.TEST_RELIC)
+    withAutomations(ANIMATION_TYPE.SIMPLE, ADVANCED_ANIMATION_TYPE.TEST_RELIC),
   )();

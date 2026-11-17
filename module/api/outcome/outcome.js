@@ -31,7 +31,7 @@ export const withProps =
   ({ ...props }) =>
   (outcome) => ({ ...outcome, ...props });
 
-export const withWhen = (cond, f) => async (outcome) => (await cond(outcome)) ? f(outcome) : outcome;
+export const withWhen = (cond, f) => async (outcome) => ((await cond(outcome)) ? f(outcome) : outcome);
 
 export const withAsyncProps = (props) => async (outcome) => {
   for (const [key, fn] of Object.entries(props)) {
@@ -75,18 +75,32 @@ export const withTest =
               return OUTCOME_TEST.FAILURE;
           }
         },
-      })
+      }),
     )(outcome);
 
 export const withDraw =
   ({ draw }) =>
-  async (outcome) => ({
-    ...outcome,
-    formula: draw.roll.formula,
-    formulaLabel: draw.roll.formula,
-    roll: draw.roll,
-    description: draw.results.map((r) => getResultText(r)).join(", "),
-  });
+  async (outcome) => {
+    const resolvedResults = draw.results.map((result) => getResultText(result)).filter((text) => text?.trim?.());
+    const fallbackResults = draw.results
+      .map((result) => {
+        const data = result?.toObject?.() ?? {};
+        const source = result?._source ?? {};
+        return data.description ?? source.description ?? data.text ?? source.text ?? data.name ?? source.name ?? "";
+      })
+      .filter((text) => text?.trim?.());
+    const rawDescription = (resolvedResults.length ? resolvedResults : fallbackResults).join("<br>");
+    const normalizedDescription = rawDescription.replace(/\[\[\s*([^\]/][^\]]*)\s*\]\]/g, "[[/r $1]]");
+    const textEditor = foundry.applications.ux.TextEditor.implementation;
+    const description = await textEditor.enrichHTML(normalizedDescription, { rollData: {} });
+    return {
+      ...outcome,
+      formula: draw.roll?.formula ?? "",
+      formulaLabel: draw.roll?.formula ?? "",
+      roll: draw.roll,
+      description,
+    };
+  };
 
 export const withTarget =
   ({ actor, targetToken } = {}) =>
@@ -106,6 +120,8 @@ export const withButton =
       data: {
         type,
         id: foundry.utils.randomID(),
+        outcomeId: outcome.id,
+        // Legacy fallback for existing cards/handlers during migration.
         outcome: outcome.id,
       },
     },

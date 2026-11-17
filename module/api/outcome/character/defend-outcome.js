@@ -62,8 +62,10 @@ export const createDefendOutcome = async ({ actor, dr = 12, damageFormula = "", 
   asyncPipe(
     testOutcome({
       type: "defend",
-      formula: `d20+@abilities.agility.value`,
-      formulaLabel: game.i18n.localize(CONFIG.PB.abilityKey.agility),
+      formula: `d20+@abilities.agility.value${actor.attributes?.combat?.defenseModifier ? "+@attributes.combat.defenseModifier" : ""}`,
+      formulaLabel: `d20 + ${game.i18n.localize(CONFIG.PB.abilityKey.agility)}${
+        actor.attributes?.combat?.defenseModifier ? ` + ${game.i18n.localize("PB.DefenseBonus")} (${actor._getDefenseEffectDetails()})` : ""
+      }`,
       data: actor.getRollData(),
       dr,
     }),
@@ -78,8 +80,8 @@ export const createDefendOutcome = async ({ actor, dr = 12, damageFormula = "", 
       withButton({
         title: game.i18n.localize("PB.RollDamageButton"),
         type: OUTCOME_BUTTON.TAKE_DAMAGE,
-      })
+      }),
     ),
     withTarget({ actor, targetToken }),
-    withAutomations(ANIMATION_TYPE.DEFEND, ADVANCED_ANIMATION_TYPE.DEFEND)
+    withAutomations(ANIMATION_TYPE.DEFEND, ADVANCED_ANIMATION_TYPE.DEFEND),
   )();

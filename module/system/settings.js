@@ -97,6 +97,66 @@ export const registerSystemSettings = () => {
     default: true,
   });
 
+  /** Whether to automatically expire temporary effects when their duration ends */
+  game.settings.register("pirateborg", "autoExpireEffects", {
+    name: "PB.SettingsAutoExpireEffects",
+    hint: "PB.SettingsAutoExpireEffectsHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  game.settings.register("pirateborg", "initiativeMode", {
+    name: "PB.SettingsInitiativeMode",
+    hint: "PB.SettingsInitiativeModeHint",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      side: "PB.InitiativeModeSide",
+      individual: "PB.InitiativeModeIndividual",
+    },
+    default: "side",
+    onChange: () => {
+      game.combats?.forEach((combat) => {
+        combat.setupTurns();
+        combat._updateTurnMarkers();
+      });
+      ui.combat?.render();
+    },
+  });
+
+  /** Whether crew initiative is re-rolled at the start of each combat round */
+  game.settings.register("pirateborg", "rerollInitiativeEachRound", {
+    name: "PB.SettingsRerollInitiativeEachRound",
+    hint: "PB.SettingsRerollInitiativeEachRoundHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
+  /** Whether NPC combatants are marked defeated when their hp drops to 0 or below */
+  game.settings.register("pirateborg", "autoDefeatNpcs", {
+    name: "PB.SettingsAutoDefeatNpcs",
+    hint: "PB.SettingsAutoDefeatNpcsHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  /** Whether to enable grog drinking mechanics */
+  game.settings.register("pirateborg", "enableGrog", {
+    name: "PB.SettingsEnableGrog",
+    hint: "PB.SettingsEnableGrogHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
   /** The allowed classes menu */
   game.settings.registerMenu("pirateborg", "editAllowedCharacterGeneratorClassesMenu", {
     name: "PB.EditAllowedCharacterGeneratorClassesMenu",
@@ -132,6 +192,56 @@ export const registerSystemSettings = () => {
     type: Object,
     scope: "client",
     config: false,
+  });
+
+  /** Whether to show chat messages when items are looted */
+  game.settings.register("pirateborg", "lootChatMessages", {
+    name: "PB.SettingsLootChatMessages",
+    hint: "PB.SettingsLootChatMessagesHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  /** Whether players can loot silver from containers */
+  game.settings.register("pirateborg", "lootCurrency", {
+    name: "PB.SettingsLootCurrency",
+    hint: "PB.SettingsLootCurrencyHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  /** Whether to show the Loot All button on container sheets */
+  game.settings.register("pirateborg", "lootAll", {
+    name: "PB.SettingsLootAll",
+    hint: "PB.SettingsLootAllHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  /** Whether dropping items on the canvas creates a loot container */
+  game.settings.register("pirateborg", "createLootFromDrop", {
+    name: "PB.SettingsCreateLootFromDrop",
+    hint: "PB.SettingsCreateLootFromDropHint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  /** Whether to show status effect names on the Token HUD */
+  game.settings.register("pirateborg", "tokenHUDShowStatusDetails", {
+    name: "PB.TokenHUDShowStatusDetails",
+    hint: "PB.TokenHUDShowStatusDetailsHint",
+    default: true,
+    type: Boolean,
+    scope: "client",
+    config: true,
   });
 };
 
@@ -230,3 +340,53 @@ export const getCharacterGeneratorGroupStates = () => game.settings.get("pirateb
 export const setCharacterGeneratorGroupStates = async (groupStates) => {
   await game.settings.set("pirateborg", "characterGeneratorGroupStates", groupStates);
 };
+
+/**
+ * @returns {Boolean}
+ */
+export const isAutoExpireEffectsEnabled = () => game.settings.get("pirateborg", "autoExpireEffects");
+
+/**
+ * @returns {String} "side" or "individual"
+ */
+export const getInitiativeMode = () => game.settings.get("pirateborg", "initiativeMode");
+
+/**
+ * @returns {Boolean}
+ */
+export const isRerollInitiativeEachRoundEnabled = () => game.settings.get("pirateborg", "rerollInitiativeEachRound");
+
+/**
+ * @returns {Boolean}
+ */
+export const isAutoDefeatNpcsEnabled = () => game.settings.get("pirateborg", "autoDefeatNpcs");
+
+/**
+ * @returns {Boolean}
+ */
+export const isGrogEnabled = () => game.settings.get("pirateborg", "enableGrog");
+
+/**
+ * @returns {Boolean}
+ */
+export const isTokenHUDShowStatusDetailsEnabled = () => game.settings.get("pirateborg", "tokenHUDShowStatusDetails");
+
+/**
+ * @returns {Boolean}
+ */
+export const isLootChatMessagesEnabled = () => game.settings.get("pirateborg", "lootChatMessages");
+
+/**
+ * @returns {Boolean}
+ */
+export const isLootCurrencyEnabled = () => game.settings.get("pirateborg", "lootCurrency");
+
+/**
+ * @returns {Boolean}
+ */
+export const isLootAllEnabled = () => game.settings.get("pirateborg", "lootAll");
+
+/**
+ * @returns {Boolean}
+ */
+export const isCreateLootFromDropEnabled = () => game.settings.get("pirateborg", "createLootFromDrop");

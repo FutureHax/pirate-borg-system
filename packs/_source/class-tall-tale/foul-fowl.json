@@ -3,7 +3,28 @@
   "name": "Foul Fowl",
   "type": "feature",
   "img": "systems/pirateborg/tokens/foul-fowl.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "m7SP5mYSr1jP0W2v",
+      "name": "Foul Fowl",
+      "icon": "systems/pirateborg/tokens/foul-fowl.png",
+      "changes": [
+        {
+          "key": "system.abilities.spirit.value",
+          "mode": 2,
+          "value": 3
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!4qW6PHlQ23EX4jBd.m7SP5mYSr1jP0W2v"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

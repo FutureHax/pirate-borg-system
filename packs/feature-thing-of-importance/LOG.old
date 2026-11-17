@@ -1,8 +1,15 @@
-2025/09/08-14:16:55.709335 16f74f000 Recovering log #120
-2025/09/08-14:16:55.709848 16f74f000 Delete type=3 #118
-2025/09/08-14:16:55.709889 16f74f000 Delete type=0 #120
-2025/09/08-14:28:52.014602 82091b000 Level-0 table #125: started
-2025/09/08-14:28:52.014619 82091b000 Level-0 table #125: 0 bytes OK
-2025/09/08-14:28:52.014825 82091b000 Delete type=0 #123
-2025/09/08-14:28:52.015663 82091b000 Manual compaction at level-0 from '!items!0Jy2zxHHis8j9zLd' @ 72057594037927935 : 1 .. '!items!zNU22xXkgnWgRRpo' @ 0 : 0; will stop at (end)
-2025/09/08-14:28:52.015694 82091b000 Manual compaction at level-1 from '!items!0Jy2zxHHis8j9zLd' @ 72057594037927935 : 1 .. '!items!zNU22xXkgnWgRRpo' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:03.800871 7d37377fe6c0 Recovering log #248
+2026/11/03-22:57:03.802177 7d37377fe6c0 Delete type=0 #248
+2026/11/03-22:57:03.802197 7d37377fe6c0 Delete type=3 #246
+2026/11/03-22:57:03.813658 7d3736ffd6c0 Level-0 table #254: started
+2026/11/03-22:57:03.814366 7d3736ffd6c0 Level-0 table #254: 16502 bytes OK
+2026/11/03-22:57:03.814677 7d3736ffd6c0 Delete type=0 #252
+2026/11/03-22:57:03.814743 7d3736ffd6c0 Manual compaction at level-0 from '!items!0Jy2zxHHis8j9zLd' @ 72057594037927935 : 1 .. '!items!zNU22xXkgnWgRRpo' @ 0 : 0; will stop at (end)
+2026/11/03-22:57:03.814769 7d3736ffd6c0 Manual compaction at level-1 from '!items!0Jy2zxHHis8j9zLd' @ 72057594037927935 : 1 .. '!items!zNU22xXkgnWgRRpo' @ 0 : 0; will stop at '!items!zNU22xXkgnWgRRpo' @ 3454 : 1
+2026/11/03-22:57:03.814771 7d3736ffd6c0 Compacting 1@1 + 1@2 files
+2026/11/03-22:57:03.815468 7d3736ffd6c0 Generated table #255@1: 101 keys, 16502 bytes
+2026/11/03-22:57:03.815475 7d3736ffd6c0 Compacted 1@1 + 1@2 files => 16502 bytes
+2026/11/03-22:57:03.815704 7d3736ffd6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/11/03-22:57:03.815745 7d3736ffd6c0 Delete type=2 #250
+2026/11/03-22:57:03.815848 7d3736ffd6c0 Delete type=2 #254
+2026/11/03-22:57:03.815966 7d3736ffd6c0 Manual compaction at level-1 from '!items!zNU22xXkgnWgRRpo' @ 3454 : 1 .. '!items!zNU22xXkgnWgRRpo' @ 0 : 0; will stop at (end)

@@ -3,7 +3,33 @@
   "name": "Jaguar",
   "type": "feature",
   "img": "systems/pirateborg/tokens/jaguar.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "FdvozJ7qWO0eSSRI",
+      "name": "Jaguar",
+      "icon": "systems/pirateborg/tokens/jaguar.png",
+      "changes": [
+        {
+          "key": "system.abilities.strength.value",
+          "mode": 2,
+          "value": 2
+        },
+        {
+          "key": "system.abilities.agility.value",
+          "mode": 2,
+          "value": 2
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!iDVD29wjXnI9oDBf.FdvozJ7qWO0eSSRI"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

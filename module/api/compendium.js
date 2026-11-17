@@ -15,14 +15,20 @@ export const compendiumInfoFromString = (compendiumString) => compendiumString.s
 export const findCompendiumItem = async (compendiumName, itemName) => {
   const compendium = game.packs.get(compendiumName);
   if (compendium) {
+    if (!itemName) {
+      console.warn(`findCompendiumItem: Missing item name for compendium (${compendiumName})`);
+      return null;
+    }
     await compendium.getIndex({ fields: ["name"] });
     const item = compendium.index.find((i) => i.name === itemName);
     if (!item) {
       console.warn(`findCompendiumItem: Could not find item (${itemName}) in compendium (${compendiumName})`);
+      return null;
     }
     return compendium.getDocument(item._id);
   }
   console.warn(`findCompendiumItem: Could not find compendium (${compendiumName})`);
+  return null;
 };
 
 /**
@@ -33,6 +39,9 @@ export const findCompendiumItem = async (compendiumName, itemName) => {
  */
 export const drawTable = async (compendiumName, tableName, options = {}) => {
   const table = await findCompendiumItem(compendiumName, tableName);
+  if (!table) {
+    throw new Error(`drawTable: Could not resolve roll table "${tableName}" from compendium "${compendiumName}"`);
+  }
   return table.draw({ displayChat: false, ...options });
 };
 
@@ -42,13 +51,13 @@ export const drawTable = async (compendiumName, tableName, options = {}) => {
  * @returns {Promise.<String>}
  */
 export const drawTableText = async (compendium, table) => {
-  const result = (await drawTable(compendium, table)).results[0];
-
-  if (game.release.generation >= 13) {
-    return result.description;
+  const result = (await drawTable(compendium, table)).results?.[0];
+  if (!result) {
+    return "";
   }
-  return result.getChatText();
-}
+
+  return result.description;
+};
 
 /**
  * @param {String} compendium
@@ -82,6 +91,9 @@ export const drawTableItems = async (compendium, table, amount) => {
  */
 export const rollTable = async (compendium, table, formula) => {
   const rollTable = await findCompendiumItem(compendium, table);
+  if (!rollTable) {
+    throw new Error(`rollTable: Could not resolve roll table "${table}" from compendium "${compendium}"`);
+  }
   return rollTable.roll({ roll: new Roll(formula) });
 };
 
@@ -105,7 +117,10 @@ export const findItemsFromCompendiumString = async (compendiumString) => {
   const results = [];
   for (const compendiumsItem of compendiumsItems) {
     const [compendium, table] = compendiumInfoFromString(compendiumsItem);
-    results.push(await findCompendiumItem(compendium, table));
+    const item = await findCompendiumItem(compendium, table);
+    if (item) {
+      results.push(item);
+    }
   }
   return results;
 };
@@ -117,24 +132,36 @@ export const findItemsFromCompendiumString = async (compendiumString) => {
 export const findTableItems = async (results) => {
   const items = [];
   let item = null;
+  const textEditor = foundry.applications.ux.TextEditor.implementation;
+  const textType = CONST.TABLE_RESULT_TYPES?.TEXT;
+  const documentType = CONST.TABLE_RESULT_TYPES?.DOCUMENT;
+  const isTextResult = (type) => type === "text" || (textType !== undefined && type === textType);
+  const isCompendiumResult = (type) => type === "pack" || type === "document" || (documentType !== undefined && type === documentType);
+
   for (const result of results) {
+    const source = result?._source ?? {};
+    const data = result?.toObject?.() ?? {};
     const type = getResultType(result);
-    if (type === CONST.TABLE_RESULT_TYPES.COMPENDIUM) {
-      item = await findCompendiumItem(getResultCollection(result), getResultText(result));
+    if (isCompendiumResult(type)) {
+      item = null;
+      const documentUuid = source.documentUuid ?? data.documentUuid;
+      if (documentUuid) item = await fromUuid(documentUuid);
+
+      if (!item) {
+        const fallbackName = source.name ?? data.name ?? source.text ?? data.text ?? source.description ?? data.description ?? getResultText(result);
+        item = await findCompendiumItem(getResultCollection(result), fallbackName);
+      }
+
       if (item) {
         items.push(item);
       }
-    } else if (type === CONST.TABLE_RESULT_TYPES.TEXT && item) {
-      let resultText;
-      if (game.release.generation >= 13) {
-        resultText = result.description;
-      } else {
-        resultText = result.getChatText();
-      }
+    } else if (isTextResult(type) && item) {
+      const resultText = getResultText(result);
       const [property, value] = resultText.split(": ");
-      const enrichHtml = (game.release.generation >= 13 ? foundry.applications.ux.TextEditor.implementation : TextEditor).enrichHTML(value, {
-        options: { command: true },
-        async: false,
+      if (!property || value === undefined) continue;
+
+      const enrichHtml = await textEditor.enrichHTML(value, {
+        rollData: {},
       });
       if (property === "description") {
         item.getData().description = enrichHtml;
@@ -169,7 +196,7 @@ export const findClassPacks = () => [...game.packs.keys()].filter((pack) => pack
  */
 export const classItemFromPack = async (compendiumName) => {
   const compendium = game.packs.get(compendiumName);
-  await compendium.getIndex({fields: ["type"] });
+  await compendium.getIndex({ fields: ["type"] });
   const item = compendium.index.find((i) => i.type === "class");
   if (!item) {
     return null;
@@ -223,3 +250,7 @@ export const drawRitual = async (options = {}) => drawTable("pirateborg.rolls-ch
  * @returns {Promise.<RollTableDraw>}
  */
 export const drawWeapon = async (options = {}) => drawTable("pirateborg.rolls-character-creation", "d10 Starting weapons", options);
+
+export const drawDeckOfCards = async (options = {}) => drawTable("pirateborg.rolls-rapscallion", "Deck of Cards", options);
+
+export const drawJokerTable = async (options = {}) => drawTable("pirateborg.rolls-rapscallion", "Joker Table", options);

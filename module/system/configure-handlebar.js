@@ -37,6 +37,10 @@ export const configureHandlebar = () => {
     return args.includes(arguments[0]);
   });
 
+  Handlebars.registerHelper("add", function (a, b) {
+    return a + b;
+  });
+
   /**
    * Formats a Roll as either the total or x + y + z = total if the roll has multiple terms.
    */
@@ -57,9 +61,5 @@ export const configureHandlebar = () => {
     "systems/pirateborg/templates/actor/common/static-list-item.html",
     "systems/pirateborg/templates/item/tab/effects.html",
   ];
-  if (game.release.generation >= 13) {
-    foundry.applications.handlebars.loadTemplates(templates);
-  } else {
-    loadTemplates(templates);
-  }
+  foundry.applications.handlebars.loadTemplates(templates);
 };

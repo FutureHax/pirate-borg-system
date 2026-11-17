@@ -3,7 +3,28 @@
   "name": "Shakespeare of Insults",
   "type": "feature",
   "img": "systems/pirateborg/icons/misc/class-feature.png",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "wx2JYE9YsKL7QsOH",
+      "name": "Shakespeare of Insults",
+      "icon": "systems/pirateborg/icons/misc/class-feature.png",
+      "changes": [
+        {
+          "key": "system.attributes.combat.damageModifier",
+          "mode": 2,
+          "value": 1
+        }
+      ],
+      "disabled": false,
+      "transfer": true,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "flags": {},
+      "_key": "!items.effects!R7LoinR3FpkCnwQK.wx2JYE9YsKL7QsOH"
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {},

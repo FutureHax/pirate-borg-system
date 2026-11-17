@@ -23,6 +23,7 @@ This is an implementation of the PIRATE BORG rules, with limited adaptations to 
   - Every character sheet has a "The Tavern" button with a little skull icon in the top of the sheet. This will throwaway all items and stats from the current character, and replace it with a randomly-generated character. **Warning**: this cannot be undone.
 - Either trigger will show a dialog window, allowing you to choose which classes to include as possible random Characters.
 - The Tavern will attempt to include any Item compendium with a name that begins "Class - ". E.g., "Class - Swashbuckler".
+- A class item can skip or replace the default background, container, cheap/fancy gear, and personality tables via Roll Base Tables and Base Tables on the class sheet. Armor, hat, and weapon tables still skip when their formula is empty.
 
 ## Inventory
 
@@ -67,6 +68,34 @@ This is an implementation of the PIRATE BORG rules, with limited adaptations to 
 - There is a _Broken_ button on the character sheet that will roll broken-ness, displaying the full result as a chat message.
 - There is a _Rest_ button on the character sheet that will open a dialog window, where you can choose between short or long rest, eat or don't eat or starve, and whether you are infected.
   - Starvation and Infection will only damage you during long rests, but will prevent healing on both short and long rests.
+
+## Effects
+
+- Actor sheets have an _Effects_ tab with _Temporary Effects_ (they last a number of rounds) and _Passive Effects_ (they last until removed). Items also have an _Effects_ tab. An item's effects apply to whoever has equipped it.
+- Click the _+_ on a list to open the _Quick Effect_ dialog:
+  - _Label_: the effect's name.
+  - _Change_: what the effect changes (see below).
+  - _Modifier_: the amount to add (use a negative number to subtract). For _Luck Die Formula_, enter a die instead, e.g. `1d6`.
+  - _Duration (Rounds)_: temporary effects only.
+  - _Create Effect_ adds it; _Skip_ adds a blank effect and opens the full Active Effect editor for anything the dialog doesn't cover.
+- Hover an effect's name to see what it changes. Use the controls on its row to disable or delete it.
+- What each _Change_ does:
+  - **Abilities**: Strength, Agility, Presence, Toughness, Spirit, Skill: added to the ability score.
+  - **Combat**:
+    - _Attack Modifier_ / _Defense Modifier_ / _Initiative Modifier_: added to the attack, defense or initiative roll.
+    - _Damage Modifier_: added to weapon damage.
+    - _Armor Tier Modifier_: raises or lowers your equipped armor's tier (0 to 3) for damage reduction.
+    - _Speed Modifier_: added to your speed.
+    - _DR Modifier_: added to the DR of every character test (attack, defense, relic, ritual, class resource and grog). Ability rolls list it as a DR note, like encumbrance. Ship actions are not affected.
+  - **Devil's Luck**:
+    - _Luck (Current)_ / _Luck Modifier_: change your current Devil's Luck, or how much you have available to use.
+    - _Luck Die Formula_: replace your class's luck die, e.g. `1d6`. An effect with an invalid formula isn't saved.
+    - _Luck Die Size_: move the luck die up or down the standard dice (d2 → d4 → d6 → d8 → d10 → d12 → d20 → d100). Going below d2 means d0: no Devil's Luck.
+    - _Luck Die Modifier_: added to the luck roll, e.g. +2 on a d2 rolls a 3 or 4.
+    - These apply in that order (Formula, then Size, then Modifier).
+  - **Attributes**: Hit Points, Rituals and Extra Resource (max or current), Carrying Modifier (added to STR to get your carrying capacity) and Silver.
+  - **Creature Attributes**: Speed (max or current) and Morale.
+  - **Vehicle Attributes**: Cargo, Crew, Hull and Shanties (max or current).
 
 ## Relics & Rituals
 
@@ -130,3 +159,150 @@ The following are some examples provided by `Ashendar` on the Discord server.
   goto = goto.filter((g) => g.tokens.length > 0);
   return { goto: goto };
   ```
+
+### Gaining Experience API (since v1.2.1)
+
+The `game.pirateborg.api.actions.characterGetBetterAction()` method accepts optional parameters to customize the flow when gaining experience.
+
+**Function Signature**: `game.pirateborg.api.actions.characterGetBetterAction(actor, options)`
+
+**Options**:
+
+- `silent` (boolean, default: `false`) - If `true`, no chat message will be displayed.
+- `skipAbilities` (boolean, default: `false`) - If `true`, ability score changes will not be rolled.
+- `skipHP` (boolean, default: `false`) - If `true`, HP increase will not be rolled.
+- `skipItems` (boolean, default: `false`) - If `true`, "getting better" roll tables will not be rolled.
+- `skipLoot` (boolean, default: `false`) - If `true`, loot roll will not be performed.
+- `skipMacro` (boolean, default: `false`) - If `true`, class "getting better" macros will not be invoked.
+
+**Example**:
+
+```javascript
+// Custom progression: only roll HP, skip everything else
+await game.pirateborg.api.actions.characterGetBetterAction(actor, {
+  skipAbilities: true,
+  skipItems: true,
+  skipLoot: true,
+  skipMacro: true,
+});
+```
+
+## Hooks for Module Developers
+
+The Pirate Borg system provides several hooks that allow module developers to extend and customize character creation and progression.
+
+### Character Generation Hooks (since v1.2.1)
+
+#### `pirateborg.preCharacterGeneration`
+
+Fires at the start of character generation via The Tavern, before any character data is rolled.
+
+**Parameters:**
+
+- `actor` (PBActor|null) - The Actor being regenerated, or `null` when creating a new character
+- `options` (CharacterGenerationHookOptions) - Object containing:
+  - `html` (HTMLElement) - The dialog form element
+  - `formData` (object) - The form data submitted (see `foundry.applications.ux.FormDataExtended`)
+  - `method` (string) - Either `"create"` or `"regenerate"`
+- `selectedClasses` (string[]) - Array of selected class pack names (e.g., `["pirateborg.class-swashbuckler"]`). This is what is used by the generator to select a random class from the available options.
+
+**Synchronous Nature**: While Foundry VTT hooks may look asynchronous, they are not awaited. Therefore, any modifications to the `options` object must be done synchronously within the hook function.
+
+**Example:**
+
+```javascript
+Hooks.on("pirateborg.preCharacterGeneration", (actor, options) => {
+  console.log(`Selected classes:`, options.selectedClasses);
+
+  // Modify form data if needed
+  if (options.formData.customField) {
+    // Handle custom form data
+  }
+});
+```
+
+#### `pirateborg.characterGeneration`
+
+Fires after character generation via The Tavern completes, after all items have been added and stats rolled.
+
+**Parameters**:
+
+- `actor` (PBActor) - The Actor that was created or regenerated
+- `options` (CharacterGenerationHookOptions) - Same options object as _preCharacterGeneration_
+
+**Synchronous Nature**: While Foundry VTT hooks may look asynchronous, they are not awaited. Therefore, any modifications to the `options` object must be done synchronously within the hook function.
+
+**Example**:
+
+```javascript
+Hooks.on("pirateborg.characterGeneration", (actor, options) => {
+  // Check if character has a specific class
+  const hasCustomClass = actor.items.find((i) => i.type === "class" && i.name === "My Custom Class");
+
+  if (hasCustomClass) {
+    // Trigger custom class feature dialog
+    showCustomClassDialog(actor);
+  }
+});
+```
+
+#### `renderCharacterGeneratorDialog`
+
+Standard Foundry render hook fired when The Tavern dialog is rendered.
+
+**Parameters**:
+
+- `app` (CharacterGeneratorDialog) - The dialog application instance
+- `html` (jQuery|HTMLElement) - Rendered HTML (v1=jQuery, v2=HTMLElement)
+- `data` (object) - The template data
+
+**Example**:
+
+```javascript
+Hooks.on("renderCharacterGeneratorDialog", (app, html, data) => {
+  html = html instanceof HTMLElement ? html : html[0];
+
+  // Add custom controls to The Tavern dialog
+  const customControl = `
+    <div class="form-group">
+      <label>Do something amazing?</label>
+      <input type="checkbox" name="be-amazing" checked>
+    </div>
+  `;
+  html.querySelector(".spacer").insertAdjacentHTML("beforebegin", customControl);
+});
+```
+
+### Character Progression Hooks (since v1.2.1)
+
+#### `pirateborg.preCharacterGetBetter`
+
+Fires when the "Get Better" (gain experience/level up) action is triggered, before any rolls or updates are made.
+
+**Parameters**:
+
+- `actor` (PBActor) - The actor that is "getting better"
+
+**Synchronous Nature**: While Foundry VTT hooks may look asynchronous, they are not awaited. Therefore, any modifications to the `options` object must be done synchronously within the hook function.
+
+**Return Value**: Returning `false` prevents the default "Get Better" flow from executing. This allows modules to completely replace the level-up system. Remember to call the `game.pirateborg.api.actions.characterGetBetterAction` method if you want to roll any of the default behavior (see above).
+
+**Example**:
+
+```javascript
+Hooks.on("pirateborg.preCharacterGetBetter", (actor) => {
+  // Find custom class that requires special progression
+  const customClass = actor.items.find((i) => i.type === "class" && i.name === "My Custom Class Item");
+
+  if (customClass) {
+    // Show custom gain experience dialog
+    showCustomProgression(actor);
+
+    // Prevent default behavior
+    return false;
+  }
+
+  // Allow default behavior for standard classes
+  return true;
+});
+```
