@@ -1,15 +1,18 @@
-2026/11/27-07:49:53.349605 77574dffb6c0 Recovering log #268
-2026/11/27-07:49:53.350739 77574dffb6c0 Delete type=0 #268
-2026/11/27-07:49:53.350751 77574dffb6c0 Delete type=3 #266
-2026/11/27-07:49:53.351592 77573f7fe6c0 Level-0 table #274: started
-2026/11/27-07:49:53.352090 77573f7fe6c0 Level-0 table #274: 1607 bytes OK
-2026/11/27-07:49:53.352398 77573f7fe6c0 Delete type=0 #272
-2026/11/27-07:49:53.352461 77573f7fe6c0 Manual compaction at level-0 from '!macros!GR0GDR1NKM4CR0ID' @ 72057594037927935 : 1 .. '!macros!tqhNnoWL2ekLZIaB' @ 0 : 0; will stop at (end)
-2026/11/27-07:49:53.352491 77573f7fe6c0 Manual compaction at level-1 from '!macros!GR0GDR1NKM4CR0ID' @ 72057594037927935 : 1 .. '!macros!tqhNnoWL2ekLZIaB' @ 0 : 0; will stop at '!macros!tqhNnoWL2ekLZIaB' @ 127 : 1
-2026/11/27-07:49:53.352494 77573f7fe6c0 Compacting 1@1 + 1@2 files
-2026/11/27-07:49:53.352928 77573f7fe6c0 Generated table #275@1: 4 keys, 1607 bytes
-2026/11/27-07:49:53.352933 77573f7fe6c0 Compacted 1@1 + 1@2 files => 1607 bytes
-2026/11/27-07:49:53.353191 77573f7fe6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
-2026/11/27-07:49:53.353218 77573f7fe6c0 Delete type=2 #270
-2026/11/27-07:49:53.353244 77573f7fe6c0 Delete type=2 #274
-2026/11/27-07:49:53.353456 77573f7fe6c0 Manual compaction at level-1 from '!macros!tqhNnoWL2ekLZIaB' @ 127 : 1 .. '!macros!tqhNnoWL2ekLZIaB' @ 0 : 0; will stop at (end)
+2026/12/10-04:15:09.660864 7f8673fff6c0 Recovering log #273
+2026/12/10-04:15:09.661802 7f8673fff6c0 Delete type=2 #265
+2026/12/10-04:15:09.661819 7f8673fff6c0 Delete type=0 #273
+2026/12/10-04:15:09.661830 7f8673fff6c0 Delete type=3 #271
+2026/12/10-04:15:09.661842 7f8673fff6c0 Delete type=3 #261
+2026/12/10-04:15:09.661854 7f8673fff6c0 Delete type=0 #263
+2026/12/10-04:15:09.662390 7f86727fc6c0 Level-0 table #279: started
+2026/12/10-04:15:09.662851 7f86727fc6c0 Level-0 table #279: 1607 bytes OK
+2026/12/10-04:15:09.663131 7f86727fc6c0 Delete type=0 #277
+2026/12/10-04:15:09.663165 7f86727fc6c0 Manual compaction at level-0 from '!macros!GR0GDR1NKM4CR0ID' @ 72057594037927935 : 1 .. '!macros!tqhNnoWL2ekLZIaB' @ 0 : 0; will stop at (end)
+2026/12/10-04:15:09.663183 7f86727fc6c0 Manual compaction at level-1 from '!macros!GR0GDR1NKM4CR0ID' @ 72057594037927935 : 1 .. '!macros!tqhNnoWL2ekLZIaB' @ 0 : 0; will stop at '!macros!tqhNnoWL2ekLZIaB' @ 131 : 1
+2026/12/10-04:15:09.663185 7f86727fc6c0 Compacting 1@1 + 1@2 files
+2026/12/10-04:15:09.663667 7f86727fc6c0 Generated table #280@1: 4 keys, 1607 bytes
+2026/12/10-04:15:09.663670 7f86727fc6c0 Compacted 1@1 + 1@2 files => 1607 bytes
+2026/12/10-04:15:09.663915 7f86727fc6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/10-04:15:09.663940 7f86727fc6c0 Delete type=2 #279
+2026/12/10-04:15:09.664086 7f86727fc6c0 Delete type=2 #275
+2026/12/10-04:15:09.664117 7f86727fc6c0 Manual compaction at level-1 from '!macros!tqhNnoWL2ekLZIaB' @ 131 : 1 .. '!macros!tqhNnoWL2ekLZIaB' @ 0 : 0; will stop at (end)
