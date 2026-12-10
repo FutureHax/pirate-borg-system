@@ -6,6 +6,16 @@ import { buildEffectDuration, buildQuickEffectChange } from "../../api/effect-du
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
+function deleteFormProperty(object, key) {
+  const parts = key.split(".");
+  let parent = object;
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    parent = parent?.[parts[i]];
+    if (!parent || typeof parent !== "object") return;
+  }
+  delete parent[parts.at(-1)];
+}
+
 export default class PBActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["themed", "theme-light"],
@@ -19,15 +29,16 @@ export default class PBActorSheet extends HandlebarsApplicationMixin(ActorSheetV
    */
   static async #onSubmitForm(event, form, formData) {
     const data = formData.object;
-    const { getProperty } = foundry.utils;
+    const { getProperty, setProperty } = foundry.utils;
     for (const key of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
-      if (!(key in data)) continue;
+      // formData.object is the expanded field tree, so dotted override paths are nested, not own keys.
+      if (getProperty(data, key) === undefined) continue;
       const shown = getProperty(this.actor, key);
-      const typed = Number(data[key]);
+      const typed = Number(getProperty(data, key));
       const changes = this.actor.appliedEffects.flatMap((e) => e.changes ?? e.system?.changes ?? []).filter((c) => c.key === key);
       const additive = changes.every((c) => c.mode === CONST.ACTIVE_EFFECT_MODES.ADD);
-      if (typed === shown || !additive || !Number.isFinite(typed)) delete data[key];
-      else data[key] = typed - (shown - getProperty(this.actor._source, key));
+      if (typed === shown || !additive || !Number.isFinite(typed)) deleteFormProperty(data, key);
+      else setProperty(data, key, typed - (shown - getProperty(this.actor._source, key)));
     }
     await this.actor.update(data);
   }
